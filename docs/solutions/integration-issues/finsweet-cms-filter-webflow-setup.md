@@ -98,3 +98,9 @@ link.href = '/works?category=' + encodeURIComponent(categoryName).replace(/%20/g
 3. **Use lowercase query param keys** in any custom scripts that build Finsweet filter URLs — Finsweet normalizes to lowercase regardless of field identifier casing
 4. **Use the Finsweet JS API callback** (`window.fsAttributes.push`) when custom scripts need to sync with Finsweet's initialization — DOMContentLoaded alone may fire before Finsweet processes URL state
 5. **Reference doc**: Full attribute reference at `docs/reference/finsweet-cms-filter.md`
+
+## Open issue: FAQ page accordion does not expand or collapse
+
+Cause: Finsweet CMS Filter v1 binds a filter form to a collection list only when both ends carry the matching suffix. The FAQ page has `fs-cmsfilter-element="filters-2"` on the form but no collection list with `fs-cmsfilter-element="list-2"`. The area page works because it has a separate collection list with `list-2` and `fs-cmsfilter-field="area-name"`.
+
+Fix (Webflow Designer, not code; unrelated to `faqCategoryGroup.ts`): either add a second collection list on the right with `fs-cmsfilter-element="list-2"` and `fs-cmsfilter-field="faq-name"` on each item, or move the accordion items into their own list outside the form. Status when recorded: not fixed; check the live FAQ page before acting.
